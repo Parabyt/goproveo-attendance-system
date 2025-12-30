@@ -1,0 +1,26 @@
+name: iosApp
+options:
+  bundleIdPrefix: com.goproveo.attendance
+targets:
+  iosApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - iosApp
+    settings:
+      base:
+        DEVELOPMENT_TEAM: "" # Set your development team ID if needed
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        PRODUCT_NAME: "iosApp"
+        PRODUCT_BUNDLE_IDENTIFIER: "com.goproveo.attendance.iosApp"
+        ASSETCATALOG_COMPILER_APPICON_NAME: "AppIcon"
+    preBuildScripts:
+      - name: Compile Kotlin Framework
+        script: |
+          if [ "$ACTION" = "build" ]; then
+            cd "$SRCROOT/.."
+            ./gradlew :composeApp:embedAndSignAppleFrameworkForXcode
+          fi
+        shell: /bin/sh
